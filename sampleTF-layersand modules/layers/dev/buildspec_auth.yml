@@ -1,0 +1,28 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - echo Logging in to Amazon ECR...
+      - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin xxxxxxxxxx.dkr.ecr.us-east-1.amazonaws.com
+      #- docker login -u $username -p $password
+      - docker login -u $DOCKERHUB_USERNAME -p $DOCKERHUB_PASSWORD
+      
+  build:
+    commands:
+      - echo Build started on `date`
+      - echo Building the Docker image...          
+      #- docker build -t dev-auth -f ./auth/Dockerfile .
+      - docker build -t layersmodules -f Dockerfile .
+      - docker tag layersmodules:latest xxxxxxxxxx.dkr.ecr.us-east-1.amazonaws.com/layersmodules:latest
+  post_build:
+    commands:
+      - echo Build completed on `date`
+      - echo Pushing the Docker image...
+      - docker push xxxxxxxxxx.dkr.ecr.us-east-1.amazonaws.com/layersmodules:latest
+      - echo Writing image definitions file...
+      - printf '[{"name":"dev-admin-container","imageUri":"xxxxxxxxxx.dkr.ecr.us-east-1.amazonaws.com/layersmodules:latest"}]' xxxxxxxxxx.dkr.ecr.us-east-1.amazonaws.com/layersmodules:latest > imagedefinitions_auth.json
+artifacts:
+    files:
+        - imagedefinitions_auth.json 
+      

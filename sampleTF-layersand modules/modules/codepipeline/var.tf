@@ -1,0 +1,11 @@
+variable "pipeline_name" {}
+variable "codepipeline_role_arn" {}
+variable "artifacts_bucket_name" {}
+variable "repo_owner" {}
+variable "repo_name" {}
+variable "branch" {}
+variable "connection_arn" {}
+variable "codebuild_project_name" {}
+variable "ecs_cluster" {}
+variable "ecs_service" {}
+variable "imagedefinitions_file" {}
